@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0f151c">
+<title>bald tuna</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="stylesheet" href="css/base.css?v=1.00.047">
+<link rel="stylesheet" href="css/baldtuna.css?v=1.00.047">
+<script src="js/config.js?v=1.00.047"></script>
+<script src="js/base.js?v=1.00.047"></script>
+</head>
+<body data-scheda="setup">
+
+<!-- settuna.html - bald tuna, scheda Setup: lingua, strumento, La di riferimento, accordature personalizzate. Script: js/settuna.js -->
+<div class="topbar">
+<header class="box head">
+    <a class="logo" href="baldtuna.html" aria-label="bald tuna, vai al Tuner"><span class="logo-1">bald</span><span class="logo-2">tuna</span></a>
+    <a class="tondino" aria-label="Setup" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M10.38 4.98 L10.50 2.52 L13.50 2.52 L13.62 4.98 L15.82 5.89 L17.64 4.23 L19.77 6.36 L18.11 8.18 L19.02 10.38 L21.48 10.50 L21.48 13.50 L19.02 13.62 L18.11 15.82 L19.77 17.64 L17.64 19.77 L15.82 18.11 L13.62 19.02 L13.50 21.48 L10.50 21.48 L10.38 19.02 L8.18 18.11 L6.36 19.77 L4.23 17.64 L5.89 15.82 L4.98 13.62 L2.52 13.50 L2.52 10.50 L4.98 10.38 L5.89 8.18 L4.23 6.36 L6.36 4.23 L8.18 5.89 Z"/></svg></a>
+</header>
+</div>
+
+<main>
+    <div class="box">
+        <div class="section-title">Lingua</div>
+        <div class="due" id="lingua"><button type="button" class="btn" data-l="en" lang="en">English</button><button type="button" class="btn" data-l="it" lang="it">Italiano</button></div>
+    </div>
+    <div class="box">
+        <button type="button" class="btn largo" id="tutorial">Tutorial</button>
+    </div>
+    <div class="box">
+        <div class="section-title">Strumento</div>
+        <div class="strum" id="strum"></div>
+    </div>
+    <div class="box">
+        <div class="section-title">La di riferimento</div>
+        <div class="la">
+            <button type="button" class="btn tondo" id="laMeno" aria-label="Abbassa di 1 Hz">−</button>
+            <div class="la-v"><b id="laV"></b> Hz</div>
+            <button type="button" class="btn tondo" id="laPiu" aria-label="Alza di 1 Hz">+</button>
+            <button type="button" class="btn" id="laBase">440 Hz</button>
+        </div>
+    </div>
+    <div class="box">
+        <div class="section-title">Accordatura</div>
+        <label class="menu intero">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chitarra"/></svg>
+            <span class="menu-nome" id="accNome"></span><span class="menu-note" id="accNote"></span>
+            <svg class="freccia" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9 l6 6 6-6"/></svg>
+            <select id="accSel" aria-label="Accordatura"></select>
+        </label>
+        <div class="section-title sec2">Personalizzate</div>
+        <div class="per" id="perStrum"></div>
+        <div class="mie" id="mie"></div>
+        <button type="button" class="btn largo" id="nuova">Nuova accordatura</button>
+        <form class="editor" id="editor" hidden>
+            <label class="campo">Nome<input type="text" id="edNome" maxlength="20" autocomplete="off"></label>
+            <div class="corde" id="edCorde"></div>
+            <div class="status" id="edStato"></div>
+            <div class="due"><button type="button" class="btn" id="edAnnulla">Annulla</button><button type="submit" class="btn pieno">Salva</button></div>
+        </form>
+    </div>
+    <div class="box">
+        <div class="section-title">Accordi e Scale</div>
+        <div class="riga"><span class="lungo">Manico per mancini</span><button type="button" class="leva" id="mancino" role="switch" aria-label="Manico per mancini"><i></i></button></div>
+    </div>
+    <div class="box">
+        <div class="section-title">Suono del metronomo</div>
+        <div class="due" id="suono"></div>
+    </div>
+    <!-- nascosto quando bald tuna e' aperto come app -->
+    <div class="box" id="installa" hidden>
+        <div class="section-title">Installa bald tuna</div>
+        <button type="button" class="btn largo" id="bInstalla">Installa</button>
+        <div class="status" id="stInstalla"></div>
+    </div>
+    <div class="box">
+        <div class="section-title">Versione e crediti</div>
+        <p class="testo"><b>bald tuna</b> <span data-versione></span><br>Confezionato da <b>baldofabioscotti</b></p>
+        <p class="testo"><b>Suoni</b> (licenza CC0)<br>
+            Chitarre: Martin HD28, Jeff Learman<br>
+            Bassi: Baldo Fabio Scotti, Black And Blue Basses, Karoryfer Samples<br>
+            Ukulele: Spanish classical guitar, FreePats</p>
+    </div>
+</main>
+
+<!-- barra in basso: ogni scheda e' una pagina -->
+<nav class="barra">
+    <a href="baldtuna.html"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chitarra"/></svg>Tuner</a>
+    <a href="metrotuna.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3 h7 l3.5 18 h-14 Z M7 15 h10 M12 15 L17.5 5"/></svg>Metronomo</a>
+    <a href="accordituna.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4 h16 v16 h-16 Z M4 9.3 h16 M4 14.7 h16 M9.3 4 v16 M14.7 4 v16"/></svg>Accordi</a>
+    <a href="scaletuna.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20 h4.500 v-4.500 h4.500 v-4.500 h4.500 v-4.500 H21"/><circle cx="5.200" cy="15.500" r="1.600"/><circle cx="9.700" cy="11" r="1.600"/><circle cx="14.200" cy="6.500" r="1.600"/></svg>Scale</a>
+</nav>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <g id="i-chitarra"><path d="M20.5 2.5 l1.5 1.5 -2 2 -1.5-1.5 Z M18.8 5.2 L12.5 11.5 M11.5 9.2 c-1.4-1.2-3.6-.8-4.4 .8 -.5 1-.9 1.4-2 1.7 -3.2 .9-3.7 4.600-1.500 6.900 2.300 2.300 6 1.800 6.900-1.400 .3-1.100 .7-1.500 1.700-2 1.600-.8 2-3 .8-4.400 Z"/><circle cx="8.700" cy="14.800" r="1.400"/></g>
+</defs></svg>
+
+<script src="js/tunapagina.js?v=1.00.047"></script>
+<script src="js/tunadata.js?v=1.00.047"></script>
+<script src="js/tunametro.js?v=1.00.047"></script>
+<script src="js/settuna.js?v=1.00.047"></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0f151c">
+<title>bald tuna</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="stylesheet" href="css/base.css?v=1.00.047">
+<link rel="stylesheet" href="css/baldtuna.css?v=1.00.047">
+<script src="js/config.js?v=1.00.047"></script>
+<script src="js/base.js?v=1.00.047"></script>
+</head>
+<body data-scheda="accordi">
+
+<!-- accordituna.html - bald tuna, scheda Accordi: nota + tipo -> posizioni da premere. Il pulsante Cerca, quando e' acceso, fa il contrario:
+     si toccano i tasti sul manico e dice che accordo e'. Strumento e accordatura si scelgono in settuna.html.
+     Script: js/tunachord.js (motore: tipi, posizioni, riconoscimento), js/tunamanico.js (disegno), js/tunaaudio.js (suoni), js/accordituna.js -->
+<div class="topbar">
+<header class="box head">
+    <a class="logo" href="baldtuna.html" aria-label="bald tuna, vai al Tuner"><span class="logo-1">bald</span><span class="logo-2">tuna</span></a>
+    <a class="tondino" href="settuna.html" aria-label="Setup"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M10.38 4.98 L10.50 2.52 L13.50 2.52 L13.62 4.98 L15.82 5.89 L17.64 4.23 L19.77 6.36 L18.11 8.18 L19.02 10.38 L21.48 10.50 L21.48 13.50 L19.02 13.62 L18.11 15.82 L19.77 17.64 L17.64 19.77 L15.82 18.11 L13.62 19.02 L13.50 21.48 L10.50 21.48 L10.38 19.02 L8.18 18.11 L6.36 19.77 L4.23 17.64 L5.89 15.82 L4.98 13.62 L2.52 13.50 L2.52 10.50 L4.98 10.38 L5.89 8.18 L4.23 6.36 L6.36 4.23 L8.18 5.89 Z"/></svg></a>
+</header>
+</div>
+
+<main class="met chord">
+    <!-- riga in alto: a sinistra il pulsante della scheda, al centro strumento e accordatura -->
+    <div class="alto">
+        <div class="alto-sx"><button type="button" class="levetta" id="bCerca" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500 L21 21"/></svg>Cerca</button></div>
+        <div class="info" id="info"></div>
+    </div>
+    <div class="titolo">
+        <span></span>
+        <div class="nome"><b id="nIt"></b><span id="nEn"></span></div>
+        <div class="conta" id="conta"></div>
+    </div>
+    <div class="sotto" id="sotto"></div>
+    <!-- una posizione per pagina, si scorre col dito -->
+    <div class="scorri" id="scorri"></div>
+    <!-- Cerca acceso: manico intero -->
+    <div class="lungo-m" id="lungo" hidden></div>
+    <div class="met-tasti acc-tasti">
+        <button type="button" class="btn tempo" id="bNota"><b id="bNIt"></b><small id="bNEn"></small></button>
+        <button type="button" class="btn tempo" id="bTipo"><b id="bT"></b><small>Tipo</small></button>
+        <button type="button" class="btn tempo" id="bPulisci" hidden><b>×</b><small>Azzera</small></button>
+        <button type="button" class="btn tempo" id="bPenna"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4 v13 M10 4 v13 M15 4 v13 M20 4 v13 M3 20.500 h15 M15 17.800 l3 2.700 -3 2.700"/></svg><small>Pennata</small></button>
+        <button type="button" class="btn tempo" id="bArp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19 h3.500 v-4 h4 v-4 h4 v-4 h4 v-3"/></svg><small>Arpeggio</small></button>
+    </div>
+</main>
+
+<dialog class="scelta" id="dNota" aria-label="Scegli la nota"><div class="scelta-in"><div class="section-title">Nota</div><div class="comuni" id="note"></div></div></dialog>
+<dialog class="scelta" id="dTipo" aria-label="Scegli il tipo"><div class="scelta-in"><div class="section-title">Tipo di accordo</div><div class="comuni tipi" id="tipi"></div></div></dialog>
+
+<!-- barra in basso: ogni scheda e' una pagina -->
+<nav class="barra">
+    <a href="baldtuna.html"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chitarra"/></svg>Tuner</a>
+    <a href="metrotuna.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3 h7 l3.5 18 h-14 Z M7 15 h10 M12 15 L17.5 5"/></svg>Metronomo</a>
+    <a aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4 h16 v16 h-16 Z M4 9.3 h16 M4 14.7 h16 M9.3 4 v16 M14.7 4 v16"/></svg>Accordi</a>
+    <a href="scaletuna.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20 h4.500 v-4.500 h4.500 v-4.500 h4.500 v-4.500 H21"/><circle cx="5.200" cy="15.500" r="1.600"/><circle cx="9.700" cy="11" r="1.600"/><circle cx="14.200" cy="6.500" r="1.600"/></svg>Scale</a>
+</nav>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <g id="i-chitarra"><path d="M20.5 2.5 l1.5 1.5 -2 2 -1.5-1.5 Z M18.8 5.2 L12.5 11.5 M11.5 9.2 c-1.4-1.2-3.6-.8-4.4 .8 -.5 1-.9 1.4-2 1.7 -3.2 .9-3.7 4.600-1.500 6.900 2.300 2.300 6 1.800 6.900-1.400 .3-1.100 .7-1.500 1.700-2 1.600-.8 2-3 .8-4.400 Z"/><circle cx="8.700" cy="14.800" r="1.400"/></g>
+</defs></svg>
+
+<script src="js/tunapagina.js?v=1.00.047"></script>
+<script src="js/tunadata.js?v=1.00.047"></script>
+<script src="js/tunaaudio.js?v=1.00.047"></script>
+<script src="js/tunachord.js?v=1.00.047"></script>
+<script src="js/tunamanico.js?v=1.00.047"></script>
+<script src="js/accordituna.js?v=1.00.047"></script>
+</body>
+</html>
