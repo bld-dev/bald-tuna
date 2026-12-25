@@ -17,7 +17,7 @@
    Nei testi si puo' usare <b>...</b> per i nomi dei pulsanti. */
 window.MANUALE = {
     tool: 'bald tuna',
-    versione: '1.00.047',
+    versione: '1.00.048',
 
     presentazione: {
         titolo: [`Accorda, tieni il tempo, trova accordi e scale`, `Tune up, keep time, find chords and scales`],
@@ -121,7 +121,7 @@ window.MANUALE = {
         {
             titolo: [`Setup`, `Setup`],
             righe: [
-                { testo: [`Si apre dalla rotella delle impostazioni. Ogni scelta vale subito e resta salvata.`, `Opens from the settings gear. Every choice applies at once and is saved.`] },
+                { testo: [`Si apre dalla rotella delle impostazioni; toccandola di nuovo si chiude. Ogni scelta vale subito e resta salvata.`, `Opens from the settings gear; tap it again to close. Every choice applies at once and is saved.`] },
                 { nome: [`Lingua`, `Language`], testo: [`Italiano o inglese.`, `Italian or English.`] },
                 { nome: [`Tutorial`, `Tutorial`], testo: [`Apre queste pagine.`, `Opens these pages.`] },
                 { nome: [`Strumento`, `Instrument`], testo: [`Chitarra a 6, 7 o 8 corde, basso a 4, 5 o 6 corde, ukulele. Per ogni strumento viene ricordata la sua accordatura.`, `6, 7 or 8-string guitar, 4, 5 or 6-string bass, ukulele. Each instrument remembers its own tuning.`] },
