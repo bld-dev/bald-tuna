@@ -19,6 +19,7 @@ var FILE = [
     'css/baldtuna.css',
     'css/base.css',
     'css/manuale.css',
+    'css/sky.css',
     'css/splashtuna.css',
     'img/favicon.png',
     'img/icon-180.png',

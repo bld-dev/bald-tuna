@@ -17,7 +17,7 @@
    Nei testi si puo' usare <b>...</b> per i nomi dei pulsanti. */
 window.MANUALE = {
     tool: 'bald tuna',
-    versione: '1.00.048',
+    versione: '1.00.049',
 
     presentazione: {
         titolo: [`Accorda, tieni il tempo, trova accordi e scale`, `Tune up, keep time, find chords and scales`],

@@ -67,9 +67,9 @@
 
     /* ---------- rotella ---------- */
     (function () {
-        var o = '<circle class="r-bordo" cx="160" cy="160" r="148" fill="#18222c" stroke="#3d4d59" stroke-width="2"/><g id="rGira">';
-        for (var i = 0; i < 60; i++) { var l = i % 5 === 0; o += '<path d="M160 ' + (l ? 20 : 23) + ' V' + (l ? 40 : 34) + '" stroke="' + (l ? '#87cefa' : '#5d7587') + '" stroke-width="' + (l ? 4 : 2) + '" stroke-linecap="round" transform="rotate(' + i * 6 + ' 160 160)"/>'; }
-        o += '<circle cx="160" cy="64" r="15" fill="#87cefa"/><circle cx="160" cy="64" r="15" fill="none" stroke="#e3f4ff" stroke-width="2"/></g>' +
+        var o = '<circle class="r-bordo" cx="160" cy="160" r="148" fill="none" stroke="none" stroke-width="2"/><g id="rGira">';
+        for (var i = 0; i < 60; i++) { var l = i % 5 === 0; o += '<path d="M160 ' + (l ? 20 : 23) + ' V' + (l ? 40 : 34) + '" stroke="' + (l ? '#c9e9ff' : '#8fb4cd') + '" stroke-width="' + (l ? 4 : 2) + '" stroke-linecap="round" transform="rotate(' + i * 6 + ' 160 160)"/>'; }
+        o += '<circle cx="160" cy="64" r="15" fill="#c9e9ff"/><circle cx="160" cy="64" r="15" fill="none" stroke="#e3f4ff" stroke-width="2"/></g>' +
             '<g id="rCentro"><circle class="r-tap" cx="160" cy="160" r="78"/><text class="r-u" x="160" y="122">BPM</text><text class="r-bpm" x="160" y="184" id="rBpm"></text><text class="r-u r-t" x="160" y="213">TAP</text></g>';
         $('rotella').innerHTML = o;
     })();

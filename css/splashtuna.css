@@ -1,19 +1,19 @@
 /* splashtuna.css - schermata iniziale di bald tuna (splashtuna.html). */
 body { position: fixed; inset: 0; margin: 0; padding: 0; overflow: hidden; background: none; animation: none; }
-.sp { position: absolute; inset: 0; overflow: hidden; opacity: 0; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 52%, #2c5f86 0, #173650 34%, #0f1d2b 66%, #0c141c 100%); container-type: size; }
+.sp { position: absolute; inset: 0; overflow: hidden; opacity: 0; display: flex; align-items: center; justify-content: center; background: linear-gradient(180deg, #15466c, #3a7aa3 62%, #1b4c6e); container-type: size; }
 /* .scena = riquadro in proporzione 9:16 al centro: larga quanto lo schermo, oppure alta quanto lo schermo se questo e' largo.
    --u = un centesimo della sua larghezza */
 .scena { --u: min(1cqw, .5625cqh); position: relative; flex: none; width: calc(var(--u) * 100); height: calc(var(--u) * 177.778); pointer-events: none; }
 
-/* titolo come nelle altre pagine: "bald" bianco, "tuna" nel riquadro luminoso; le lettere poggiano sulla stessa linea */
-.titolo { --tg-size: .6; position: absolute; left: 0; right: 0; top: calc(var(--u) * 28); display: flex; justify-content: center; align-items: flex-end; gap: .15em; font-size: calc(var(--u) * 13.5); line-height: 1; }
+/* titolo come nelle altre pagine: "bald" bianco, "tuna" azzurro; le lettere poggiano sulla stessa linea */
+.titolo { position: absolute; left: 0; right: 0; top: calc(var(--u) * 28); display: flex; justify-content: center; align-items: flex-end; gap: .24em; font-size: calc(var(--u) * 13.5); line-height: 1; }
 .titolo svg { display: block; height: auto; fill: currentColor; }
-.titolo .logo-1 { position: relative; z-index: 1; margin-bottom: .285em; color: #fff; }                /* .285 = spazio sotto + bordo di "tuna" */
-.titolo .logo-2 { color: #87cefa; background: #0b1016; border: .045em solid #87cefa; border-radius: .23em; padding: .16em .2em .24em; }
+.titolo .logo-1 { position: relative; z-index: 1; color: #fff; }
+.titolo .logo-2 { padding: 0; color: #8fd0ff; background: none; border: 0; box-shadow: none; }
 .scatoletta { position: absolute; left: 17%; width: 66%; top: calc(var(--u) * 74); overflow: visible; filter: drop-shadow(0 0 calc(var(--u) * 2.4) rgba(135, 206, 250, .5)); }
 
-.carica { position: absolute; left: 18%; width: 64%; top: calc(var(--u) * 160); height: calc(var(--u) * 3.3); box-sizing: border-box; padding: calc(var(--u) * .55); border: calc(var(--u) * .35) solid #a9def8; border-radius: 99px; background: rgba(10, 42, 78, .5); box-shadow: 0 0 calc(var(--u) * 2) rgba(135, 206, 250, .45); }
-.carica i { display: block; height: 100%; width: 0; border-radius: 99px; background: linear-gradient(90deg, #12dcf5, #63f7b4); box-shadow: 0 0 calc(var(--u) * 1.8) rgba(60, 240, 220, .8); }
+.carica { position: absolute; left: 18%; width: 64%; top: calc(var(--u) * 160); height: calc(var(--u) * 3.3); box-sizing: border-box; padding: calc(var(--u) * .55); border: calc(var(--u) * .3) solid rgba(255, 255, 255, .35); border-radius: 99px; background: rgba(5, 20, 34, .3); }
+.carica i { display: block; height: 100%; width: 0; border-radius: 99px; background: linear-gradient(90deg, #8fd0ff, #ffffff); }
 
 /* versione e firma */
 .firma { position: absolute; left: 0; right: 0; top: min(calc(var(--u) * 168.8), calc(50cqh + var(--u) * 76.4)); text-align: center; color: #fff; font: 500 calc(var(--u) * 2.9)/1.2 var(--g-body-font); }
