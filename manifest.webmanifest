@@ -1,6 +1,6 @@
 {
-    "name": "Bald Tuna",
-    "short_name": "Bald Tuna",
+    "name": "bald tuna",
+    "short_name": "bald tuna",
     "description": "Accordatore, metronomo, scale e accordi per chitarra, basso e ukulele",
     "id": "./index.html",
     "start_url": "./index.html",

@@ -102,7 +102,7 @@
         var nome = $('edNome').value.trim();
         if (!nome) { $('edStato').textContent = TR('Scrivi un nome.'); $('edNome').focus(); return; }
         var id = T.salvaMia(ed.id, nome, ed.note);
-        if (!id) { $('edStato').textContent = TR('Il telefono non riesce a salvare.'); return; }
+        if (!id) { $('edStato').textContent = TR('Il dispositivo non riesce a salvare.'); return; }
         T.setAccordatura(id);                       /* la nuova accordatura e' subito quella in uso */
         chiudi(); impostazioni();
     });

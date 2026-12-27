@@ -10,8 +10,8 @@
         /* parti comuni */
         'Metronomo': 'Metronome', 'Accordi': 'Chords', 'Scale': 'Scales', 'bald tuna, vai al Tuner': 'bald tuna, go to Tuner', 'Annulla': 'Cancel', 'Chiudi': 'Close',
         /* avviso di chiusura e installazione (js/base.js) */
-        'Vuoi chiudere Bald Tuna?': 'Close Bald Tuna?', 'Premi ancora Indietro per uscire': 'Press Back again to exit',
-        'App Bald Tuna già installata': 'Bald Tuna app already installed', 'Installazione di Bald Tuna avviata': 'Installing Bald Tuna', 'Installazione annullata': 'Installation cancelled', 'Impossibile installare Bald Tuna': 'Cannot install Bald Tuna',
+        'Vuoi chiudere bald tuna?': 'Close bald tuna?', 'Premi ancora Indietro per uscire': 'Press Back again to exit',
+        'App bald tuna già installata': 'bald tuna app already installed', 'Installazione di bald tuna avviata': 'Installing bald tuna', 'Installazione annullata': 'Installation cancelled', 'Impossibile installare bald tuna': 'Cannot install bald tuna',
         'la pagina non è aperta in HTTPS': 'the page is not open over HTTPS', 'il browser non supporta le app web': 'the browser does not support web apps', 'service worker non registrato': 'service worker not registered',
         'su iPhone usa Condividi → Aggiungi alla schermata Home': 'on iPhone use Share → Add to Home Screen',
         'il browser non ha proposto l\'installazione (app forse già installata, oppure browser non compatibile)': 'the browser did not offer installation (the app may already be installed, or the browser is not compatible)',
@@ -92,7 +92,7 @@
         'Lingua': 'Language', 'Strumento': 'Instrument', 'La di riferimento': 'Reference A', 'Abbassa di 1 Hz': 'Lower by 1 Hz', 'Alza di 1 Hz': 'Raise by 1 Hz', 'Accordatura': 'Tuning', 'Personalizzate': 'Custom', 'Nuova accordatura': 'New tuning', 'Nome': 'Name', 'Salva': 'Save',
         'Accordi e Scale': 'Chords and Scales', 'Manico per mancini': 'Left-handed neck', 'Suono del metronomo': 'Metronome sound', 'Installa bald tuna': 'Install bald tuna', 'Installa': 'Install', 'Versione e crediti': 'Version and credits', 'Confezionato da': 'Canned by',
         'Suoni': 'Sounds', '(licenza CC0)': '(CC0 license)', 'Chitarre: Martin HD28, Jeff Learman': 'Guitars: Martin HD28, Jeff Learman', 'Bassi: Baldo Fabio Scotti, Black And Blue Basses, Karoryfer Samples': 'Basses: Baldo Fabio Scotti, Black And Blue Basses, Karoryfer Samples',
-        'Modifica': 'Edit', 'Elimina': 'Delete', 'Conferma': 'Confirm', 'Abbassa la corda': 'Lower string', 'Alza la corda': 'Raise string', 'Scrivi un nome.': 'Enter a name.', 'Il telefono non riesce a salvare.': 'The phone cannot save.',
+        'Modifica': 'Edit', 'Elimina': 'Delete', 'Conferma': 'Confirm', 'Abbassa la corda': 'Lower string', 'Alza la corda': 'Raise string', 'Scrivi un nome.': 'Enter a name.', 'Il dispositivo non riesce a salvare.': 'The device cannot save.',
         /* strumenti e accordature */
         'Chitarra 6': 'Guitar 6', 'Chitarra 7': 'Guitar 7', 'Chitarra 8': 'Guitar 8', 'Basso 4': 'Bass 4', 'Basso 5': 'Bass 5', 'Basso 6': 'Bass 6',
         'Standard abbassate': 'Lowered standard', 'Aperte e modali': 'Open and modal', 'Sol acuto': 'High G', 'Sol grave': 'Low G', 'Baritono': 'Baritone', 'In Re': 'In D', '½ tono sotto': '½ step down', '1 tono sotto': '1 step down', '1 tono e ½ sotto': '1½ steps down', '2 toni sotto': '2 steps down'
