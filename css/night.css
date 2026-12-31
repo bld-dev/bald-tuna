@@ -12,7 +12,7 @@
     --sky-nome: #4db2ff;                /* seconda parte del titolo */
     --sky-pieno: #4db2ff;               /* pulsanti scelti o principali */
     --sky-su: #00101f;                  /* scritte sui pulsanti azzurri */
-    --sky-barra: #0b0d10;               /* barra delle schede e pannelli */
+    --sky-barra: #0b0d10;               /* barra delle schede e pannelli: uguale ai colori di manifest.webmanifest (striscia dei comandi di Android) */
     --sky-finestra: #10151b;            /* finestre, menu e fumetti */
     --sky-scuro: #0c1015;
     --g-box-bg: rgba(77, 178, 255, .09); --g-border-subtle: rgba(77, 178, 255, .2);
