@@ -68,7 +68,8 @@
     /* indirizzo della pagina precedente, saltando le voci di questa stessa pagina */
     function precedente() {
         var n = w.navigation;
-        if (!n || !n.entries || !n.currentEntry) return pulito(d.referrer);
+        /* browser senza l'elenco della cronologia: si sa solo da che pagina si arriva. Lo splash non conta, l'app ha preso il suo posto */
+        if (!n || !n.entries || !n.currentEntry) return /\/splash[^\/]*$/.test(pulito(d.referrer)) ? '' : pulito(d.referrer);
         var l = n.entries(), i = n.currentEntry.index, qui = pulito(location.href);
         while (i > 0) { i--; if (pulito(l[i].url) !== qui) return pulito(l[i].url); }
         return '';

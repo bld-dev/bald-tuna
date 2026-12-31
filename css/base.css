@@ -94,7 +94,7 @@ body.fade-out { animation: fade-out var(--fade-out) ease both; }
     min-height: 48px; font: 600 1rem var(--g-body-font); color: #f2f5f7; cursor: pointer; outline: none;
     background: #22303a; border: 1px solid #f2f5f7; border-radius: 12px;
 }
-.chiudi-app button[value=si] { border-color: #87cefa; background: #385364; }
+.chiudi-app button[value=si] { color: #00101f; border-color: #4db2ff; background: #4db2ff; }
 .chiudi-app button[value]:focus-visible { border-color: #f2f5f7; box-shadow: none; outline: none; }
 /* messaggio "Premi ancora Indietro per uscire" */
 .chiudi-ancora {
