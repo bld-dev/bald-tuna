@@ -80,6 +80,7 @@
         if (/Android/i.test(navigator.userAgent) && w.CloseWatcher) {
             try { spia = new w.CloseWatcher(); spia.onclose = function () { spia = null; chiedi(); }; return; } catch (e) { spia = null; }
         }
+        if (d.getElementById('sp')) return;                 /* splash: una voce in piu' lo lascerebbe nella cronologia, dietro all'app */
         if (history.state && history.state.chiudi) { guardia = true; return; }
         function metti() {
             d.removeEventListener('click', metti, true);
