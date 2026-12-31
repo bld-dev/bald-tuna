@@ -46,7 +46,7 @@
     $('scorri').addEventListener('scroll', function () {
         clearTimeout(fermo); fermo = setTimeout(function () {
             var i = Math.round($('scorri').scrollLeft / ($('scorri').clientWidth || 1));
-            if (!S.cerca && i !== qui && pos[i]) { qui = i; titolo(); prepara(); }
+            if (TunaScheda.ora === 'accordi' && !S.cerca && i !== qui && pos[i]) { qui = i; titolo(); prepara(); }
         }, 60);
     }, { passive: true });
 
@@ -102,7 +102,7 @@
     function accendiTasto(b) { spegniTasto(); acceso = b; b.classList.add('pieno'); b.style.boxShadow = '0 0 16px var(--g-accent)'; }
     function suona(l, passo, tasto) {
         spegniTasto(); if (tasto && l.length) accendiTasto(tasto);
-        luci.forEach(clearTimeout); luci = []; d.querySelectorAll('.m-corda.on').forEach(function (c) { c.classList.remove('on'); });
+        luci.forEach(clearTimeout); luci = []; d.querySelectorAll('#scorri .m-corda.on, #lungo .m-corda.on').forEach(function (c) { c.classList.remove('on'); });
         if (!l.length) return;
         A.accordo(l.map(function (x) { return x.hz; }), strum.tipo, passo).then(function (k) {
             if (k && tasto) lume = setTimeout(spegniTasto, Math.max(0, (k.inizio - k.ora() + l.length * passo + 0.4) * 1000));
@@ -142,21 +142,20 @@
     $('bNota').addEventListener('click', function () {
         $('note').innerHTML = '';
         for (var i = 0; i < 12; i++) (function (i) { var n = C.tonica(i, C.tipo(S.t)); casella($('note'), n.p, n.s, i === S.r, function () { S.r = i; salva(); $('dNota').close(); aggiorna(); }); })(i);
-        $('dNota').showModal();
+        App.apri($('dNota'));
     });
     $('bTipo').addEventListener('click', function () {
         $('tipi').innerHTML = '';
         C.TIPI.forEach(function (t) { casella($('tipi'), t.sigla || TR('Magg.'), t.nome, t.id === S.t, function () { S.t = t.id; salva(); $('dTipo').close(); aggiorna(); }); });
-        $('dTipo').showModal();
+        App.apri($('dTipo'));
     });
     ['dNota', 'dTipo'].forEach(function (k) { $(k).addEventListener('click', function (e) { if (e.target === $(k)) $(k).close(); }); });
 
     /* ---------- avvio ---------- */
-    function tutto() { strum = T.strumento(); acc = TunaInfo(); mano = acc.note.map(function () { return -1; }); nomi = []; aggiorna(); }
+    function tutto() { strum = T.strumento(); acc = TunaInfo($('cInfo')); mano = acc.note.map(function () { return -1; }); nomi = []; aggiorna(); }
     window.addEventListener('resize', function () { $('scorri').scrollLeft = qui * $('scorri').clientWidth; });
-    M.seGira(function () { A.zitto(); spegniTasto(); if (S.cerca) riconosci(); else pagine(); });
+    M.seGira(function () { if (TunaScheda.ora !== 'accordi') return; A.zitto(); spegniTasto(); if (S.cerca) riconosci(); else pagine(); });
     window.addEventListener('pagehide', A.zitto);
     d.addEventListener('visibilitychange', function () { if (d.hidden) A.zitto(); });
-    window.addEventListener('pageshow', function (e) { if (e.persisted) { T.rileggi(); S = leggiDati(); tutto(); } });
-    tutto();
+    TunaScheda('accordi', function () { S = leggiDati(); tutto(); }, function () { A.zitto(); spegniTasto(); });
 })(document);

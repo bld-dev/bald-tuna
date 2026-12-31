@@ -7,18 +7,15 @@ importScripts('js/config.js');
 
 /* file da salvare per l'uso senza rete, a partire dalla cartella dell'app */
 var FILE = [
-    'accordituna.html',
     'baldtuna.html',
     'guidatuna.html',
     'index.html',
     'manualetuna.html',
-    'metrotuna.html',
-    'scaletuna.html',
-    'settuna.html',
     'splashtuna.html',
     'css/baldtuna.css',
     'css/base.css',
     'css/manuale.css',
+    'css/night.css',
     'css/sky.css',
     'css/splashtuna.css',
     'img/favicon.png',
@@ -43,6 +40,7 @@ var FILE = [
     'js/tunametro.js',
     'js/tunapagina.js',
     'js/tunapaletta.js',
+    'js/tunaschede.js',
     'js/tunascale.js',
     'snd/basso25.mp3',
     'snd/basso28.mp3',

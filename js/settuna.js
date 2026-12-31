@@ -1,4 +1,5 @@
-/* settuna.js - scheda Setup di bald tuna: lingua, strumento, La di riferimento, accordatura e personalizzate; mancini (Accordi e Scale); suono del metronomo. */
+/* settuna.js - Setup di bald tuna: installazione, Tutorial, strumento, La di riferimento, accordatura e personalizzate, suono del metronomo, mancini, lingua.
+   Si apre e si chiude con js/tunaschede.js. */
 (function (d) {
     'use strict';
     var T = window.TunaData, L = window.TunaLingua, TR = L.t;
@@ -10,32 +11,8 @@
         b.addEventListener('click', function () { L.cambia(b.dataset.l); });
     });
 
-    /* rotella toccata di nuovo: chiude il Setup e torna alla pagina dell'app da cui si era arrivati; se non c'e', al Tuner */
-    var uscito = false;
-    window.addEventListener('pageshow', function () { uscito = false; });
-    $('esciSetup').addEventListener('click', function (e) {
-        e.preventDefault();
-        if (uscito) return;
-        uscito = true;
-        var passi = passiAllaPagina();
-        if (!passi) { App.vai('baldtuna.html'); return; }
-        d.body.classList.add('fade-out');
-        setTimeout(function () { history.go(-passi); }, App.durata());
-    });
-    /* passi indietro nella cronologia fino alla pagina prima, saltando le voci del Setup stesso; 0 = non e' una pagina dell'app */
-    function passiAllaPagina() {
-        function pulito(u) { return String(u || '').split(/[?#]/)[0]; }
-        var n = window.navigation, qui = pulito(location.href), prima = pulito(d.referrer), passi = 1, cartella = new URL('./', location.href).href;
-        if (n && n.entries && n.currentEntry) {
-            var l = n.entries(), i = n.currentEntry.index;
-            while (i > 0 && pulito(l[i].url) === qui) i--;
-            prima = pulito(l[i].url); passi = n.currentEntry.index - i;
-        }
-        return prima !== qui && prima.indexOf(cartella) === 0 && CONFIG.pagine.indexOf(prima.slice(cartella.length)) >= 0 ? passi : 0;
-    }
-
-    /* presentazione e manuale: indietro torna qui */
-    $('tutorial').addEventListener('click', function () { App.vai('manualetuna.html'); });
+    /* Tutorial: indietro torna qui */
+    $('tutorial').addEventListener('click', function () { App.riapriSetup(); App.vai('manualetuna.html'); });
 
     function impostazioni() {
         var s = T.strumento();
@@ -126,12 +103,10 @@
     }
 
     /* installazione come app (js/base.js) */
-    $('installa').hidden = App.installata();
     $('bInstalla').addEventListener('click', function () {
         var b = this; b.disabled = true; $('stInstalla').textContent = '';
         App.installa().then(function (m) { $('stInstalla').textContent = m; b.disabled = false; });
     });
 
-    chiudi(); impostazioni(); suoni();
-    window.addEventListener('pageshow', function (e) { if (e.persisted) { T.rileggi(); chiudi(); impostazioni(); suoni(); } });
+    TunaScheda('setup', function () { chiudi(); impostazioni(); suoni(); $('installa').hidden = App.installata(); $('stInstalla').textContent = ''; });
 })(document);

@@ -1,5 +1,5 @@
-/* tunapagina.js - parti comuni a tutte le schede di bald tuna: lingua, strumento e accordatura in uso, pagina ferma in uscita.
-   Va caricato prima degli altri script della pagina. */
+/* tunapagina.js - parti comuni alle pagine e alle schede di bald tuna: lingua, avvio e fine delle schede, strumento e accordatura in uso,
+   ritorno dalle pagine di spiegazioni, pagina ferma in uscita. Va caricato prima degli altri script della pagina. */
 
 /* ---------- lingua ----------
    Le pagine sono scritte in italiano; in inglese ogni scritta si cerca qui sotto (italiano: inglese) e, se manca, resta com'e'.
@@ -91,7 +91,7 @@
         /* Setup */
         'Lingua': 'Language', 'Strumento': 'Instrument', 'La di riferimento': 'Reference A', 'Abbassa di 1 Hz': 'Lower by 1 Hz', 'Alza di 1 Hz': 'Raise by 1 Hz', 'Accordatura': 'Tuning', 'Personalizzate': 'Custom', 'Nuova accordatura': 'New tuning', 'Nome': 'Name', 'Salva': 'Save',
         'Accordi e Scale': 'Chords and Scales', 'Manico per mancini': 'Left-handed neck', 'Suono del metronomo': 'Metronome sound', 'Installa bald tuna': 'Install bald tuna', 'Installa': 'Install', 'Versione e crediti': 'Version and credits', 'Confezionato da': 'Canned by',
-        'Suoni': 'Sounds', '(licenza CC0)': '(CC0 license)', 'Chitarre: Martin HD28, Jeff Learman': 'Guitars: Martin HD28, Jeff Learman', 'Bassi: Baldo Fabio Scotti, Black And Blue Basses, Karoryfer Samples': 'Basses: Baldo Fabio Scotti, Black And Blue Basses, Karoryfer Samples',
+        'Suoni (licenza CC0): Martin HD28, Jeff Learman, Baldo Fabio Scotti, Black And Blue Basses, Karoryfer Samples, Spanish classical guitar, FreePats.': 'Sounds (CC0 license): Martin HD28, Jeff Learman, Baldo Fabio Scotti, Black And Blue Basses, Karoryfer Samples, Spanish classical guitar, FreePats.',
         'Modifica': 'Edit', 'Elimina': 'Delete', 'Conferma': 'Confirm', 'Abbassa la corda': 'Lower string', 'Alza la corda': 'Raise string', 'Scrivi un nome.': 'Enter a name.', 'Il dispositivo non riesce a salvare.': 'The device cannot save.',
         /* strumenti e accordature */
         'Chitarra 6': 'Guitar 6', 'Chitarra 7': 'Guitar 7', 'Chitarra 8': 'Guitar 8', 'Basso 4': 'Bass 4', 'Basso 5': 'Bass 5', 'Basso 6': 'Bass 6',
@@ -114,7 +114,7 @@
     function nota(n, ott) { var e = n.en + (ott === undefined ? '' : ott); n.p = L === 'en' ? e : n.it; n.s = L === 'en' ? n.it : e; return n; }
     w.TunaLingua = {
         t: t, nota: nota, lingua: L,
-        cambia: function (v) { if (v === L) return; try { localStorage.setItem(KEY, v); } catch (e) {} if (leggi() === v) location.reload(); }
+        cambia: function (v) { if (v === L) return; try { localStorage.setItem(KEY, v); } catch (e) {} if (leggi() === v) { App.riapriSetup(); location.reload(); } }
     };
     d.documentElement.lang = L;
     pagina(d.body);
@@ -123,12 +123,56 @@
     App.t = t;                               /* avvisi di js/base.js */
 })(window, document);
 
+/* ---------- schede di baldtuna.html ----------
+   TunaScheda(nome, entra, esce)   "entra" si esegue quando la scheda compare, "esce" quando sparisce ('tuner', 'metronomo', 'accordi', 'scale', 'setup')
+   TunaScheda.ora                  scheda visibile; vuoto durante il cambio
+   TunaScheda.entra(nome) e TunaScheda.esci() li usa js/tunaschede.js */
+(function (w) {
+    'use strict';
+    var elenco = [];
+    function tutte(nome, cosa) { elenco.forEach(function (x) { if (x.nome === nome && x[cosa]) x[cosa](); }); }
+    var S = w.TunaScheda = function (nome, entra, esce) { elenco.push({ nome: nome, entra: entra, esce: esce }); };
+    S.ora = '';
+    S.entra = function (nome) { S.ora = nome; tutte(nome, 'entra'); };
+    S.esci = function () { var n = S.ora; S.ora = ''; if (n) tutte(n, 'esce'); };
+})(window);
+
+/* ---------- Tutorial e spiegazioni: ritorno all'app ----------
+   I collegamenti con data-vai aprono una scheda di baldtuna.html (0 = Tuner, 1, 2, 3) o il Setup ("setup"): si lascia scritto quale.
+   Si ascolta su window, prima degli altri script della pagina */
+(function (w, d) {
+    'use strict';
+    w.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[data-vai]'); if (!a) return;
+        try {
+            sessionStorage.removeItem(CONFIG.id + '/vai'); sessionStorage.removeItem(CONFIG.id + '/setup');
+            if (a.dataset.vai === 'setup') sessionStorage.setItem(CONFIG.id + '/setup', '1'); else sessionStorage.setItem(CONFIG.id + '/vai', a.dataset.vai);
+        } catch (er) {}
+    }, true);
+    /* si torna alla pagina da cui si e' arrivati, oppure la nuova pagina prende il posto di questa nella cronologia.
+       Cosi' l'avviso "Vuoi chiudere ...?" (js/base.js) compare solo all'ultimo indietro */
+    if (d.body.dataset.scheda !== 'guida') return;
+    function pulito(u) { return String(u || '').split(/[?#]/)[0]; }
+    function prima() {
+        var n = w.navigation; if (!n || !n.entries || !n.currentEntry) return pulito(d.referrer);
+        var i = n.currentEntry.index; return i > 0 ? pulito(n.entries()[i - 1].url) : '';
+    }
+    d.addEventListener('click', function (e) {
+        var a = e.target.closest('a[href]'); if (!a) return;
+        e.preventDefault();
+        var ms = App.durata();
+        d.body.classList.add('fade-out');
+        setTimeout(function () { if (prima() === pulito(a.href)) history.back(); else location.replace(a.href); }, ms);
+    }, true);
+    w.addEventListener('pageshow', function (e) { if (e.persisted) d.body.classList.remove('fade-out'); });
+})(window, document);
+
 /* ---------- strumento in uso, menu, uscita ---------- */
 (function (d) {
     'use strict';
-    /* strumento e accordatura in uso, scritti nella riga in alto (si cambiano in Setup); restituisce l'accordatura */
-    window.TunaInfo = function () {
-        var T = window.TunaData, acc = T.attuale(), i = d.getElementById('info');
+    /* strumento e accordatura in uso, scritti nella riga in alto della scheda, i (si cambiano in Setup); restituisce l'accordatura */
+    window.TunaInfo = function (i) {
+        var T = window.TunaData, acc = T.attuale();
         i.innerHTML = '<b></b><span></span>'; i.firstChild.textContent = T.strumento().nome + ' · ' + acc.nome; i.lastChild.textContent = T.lettere(acc);
         return acc;
     };

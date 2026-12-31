@@ -94,10 +94,10 @@
             '<linearGradient id="t-tasti" x1="0" x2="1"><stop offset="0" stop-color="#2c1c16"/><stop offset=".5" stop-color="#4a3128"/><stop offset="1" stop-color="#2a1a15"/></linearGradient>' +
             '<linearGradient id="t-metallo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f5f6"/><stop offset=".5" stop-color="#c3c7cb"/><stop offset="1" stop-color="#868c93"/></linearGradient>' +
             '<linearGradient id="t-perla" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf6"/><stop offset=".6" stop-color="#ece4d2"/><stop offset="1" stop-color="#b9ae98"/></linearGradient>' +
-            '<linearGradient id="t-luce" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef8ff"/><stop offset="1" stop-color="#87cefa"/></linearGradient>' +
+            '<linearGradient id="t-luce" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef8ff"/><stop offset="1" style="stop-color:var(--tn-luce)"/></linearGradient>' +
             '<linearGradient id="t-asse" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d5d8db"/><stop offset=".5" stop-color="#8a9097"/><stop offset="1" stop-color="#4b5056"/></linearGradient>' +
             '<radialGradient id="t-perno" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#f0f1f2"/><stop offset=".55" stop-color="#a1a6ab"/><stop offset="1" stop-color="#5a6067"/></radialGradient>' +
-            '<radialGradient id="t-alone"><stop offset="0" stop-color="#87cefa" stop-opacity=".55"/><stop offset="1" stop-color="#87cefa" stop-opacity="0"/></radialGradient>' +
+            '<radialGradient id="t-alone"><stop offset="0" style="stop-color:var(--tn-luce)" stop-opacity=".55"/><stop offset="1" style="stop-color:var(--tn-luce)" stop-opacity="0"/></radialGradient>' +
             '<clipPath id="t-taglio"><path d="' + p.bordo + '"/></clipPath></defs>';
 
         /* manico: va oltre il fondo del riquadro, lo taglia la pagina */

@@ -17,7 +17,7 @@
    Nei testi si puo' usare <b>...</b> per i nomi dei pulsanti. */
 window.MANUALE = {
     tool: 'bald tuna',
-    versione: '1.00.050',
+    versione: '1.00.051',
 
     presentazione: {
         titolo: [`Accorda, tieni il tempo, trova accordi e scale.<br>Raise the roof!`, `Tune up, keep time, find chords and scales.<br>Raise the roof!`],
@@ -44,8 +44,8 @@ window.MANUALE = {
                     [`Torna al Tuner e, quando il dispositivo lo chiede, permetti l'uso del microfono.`, `Go back to the Tuner and, when the device asks, allow the microphone.`],
                     [`Suona una corda.`, `Play a string.`]
                 ] },
-                { nome: [`Le schede`, `The tabs`], testo: [`Tuner, Metronomo, Accordi e Scale si aprono dalla barra: in basso con il dispositivo in verticale, a sinistra in orizzontale.`, `Tuner, Metronome, Chords and Scales open from the bar: at the bottom in portrait, on the left in landscape.`] },
-                { nome: [`Indietro`, `Back`], testo: [`Porta alla scheda di prima. All'ultimo passo chiede conferma prima di chiudere.`, `Takes you to the previous tab. At the last step it asks before closing.`] },
+                { nome: [`Le schede`, `The tabs`], testo: [`Tuner, Metronomo, Accordi e Scale si aprono dalla barra: in basso con il dispositivo in verticale, a sinistra in orizzontale. In verticale cambi scheda anche scorrendo col dito verso sinistra o verso destra; dopo l'ultima si torna alla prima.`, `Tuner, Metronome, Chords and Scales open from the bar: at the bottom in portrait, on the left in landscape. In portrait you can also change tab by swiping left or right; after the last one you are back at the first.`] },
+                { nome: [`Indietro`, `Back`], testo: [`Chiude quello che è aperto, per esempio il Setup o una finestra di scelta. Se non c'è niente da chiudere, chiede conferma prima di uscire dall'app.`, `Closes whatever is open, such as Setup or a selection window. If there is nothing to close, it asks before leaving the app.`] },
                 { nome: [`I nomi delle note`, `Note names`], testo: [`Compaiono sempre in tutti e due i modi. In italiano è grande il nome (La) e piccola la lettera (A), in inglese il contrario. Il numero vicino alla lettera è l'ottava.`, `They always appear both ways. In English the letter is large (A) and the Italian name small (La), in Italian the other way round. The number next to the letter is the octave.`] }
             ]
         },
@@ -71,7 +71,7 @@ window.MANUALE = {
         {
             titolo: [`Metronomo`, `Metronome`],
             righe: [
-                { nome: [`Rotella dei BPM`, `BPM wheel`], testo: [`Girala col dito per cambiare velocità, da 30 a 300 BPM. Un giro completo vale 60 BPM.`, `Turn it with your finger to change speed, from 30 to 300 BPM. A full turn is 60 BPM.`] },
+                { nome: [`Rotella dei BPM`, `BPM wheel`], testo: [`Girala col dito per cambiare velocità, da 30 a 300 BPM. Un giro completo vale 60 BPM. Sulla rotella lo swipe non cambia scheda.`, `Turn it with your finger to change speed, from 30 to 300 BPM. A full turn is 60 BPM. Swiping on the wheel does not change tab.`] },
                 { nome: [`Tap`, `Tap`], testo: [`Batti a tempo al centro della rotella: i BPM si impostano da soli. Bastano due tocchi, con qualcuno in più il valore è più preciso. Dopo due secondi e mezzo di pausa si ricomincia a contare.`, `Tap in time at the center of the wheel: the BPM set themselves. Two taps are enough, a few more give a more precise value. After a pause of two and a half seconds it starts counting again.`] },
                 { nome: [`I quadrati`, `The squares`], testo: [`Ognuno è un battito e si illumina quando suona. Toccalo per mettere o togliere l'accento: puoi averne più di uno, o nessuno. All'inizio è accentato solo il primo. Gli accenti vengono ricordati per ogni tempo.`, `Each one is a beat and lights up when it sounds. Tap it to add or remove the accent: you can have more than one, or none. At first only the first beat is accented. Accents are remembered for each time signature.`] },
                 { nome: [`Tempo`, `Time signature`], testo: [`Il pulsante con i due numeri grandi. Scegli tra 2/4, 3/4, 4/4, 5/4, 6/8, 7/8, 9/8 e 12/8, oppure componi un tempo libero: da 1 a 16 battiti, con figura 2, 4, 8 o 16. Poi tocca <b>Usa</b>.`, `The button with two large numbers. Choose 2/4, 3/4, 4/4, 5/4, 6/8, 7/8, 9/8 or 12/8, or build a custom one: from 1 to 16 beats, with note value 2, 4, 8 or 16. Then tap <b>Use</b>.`] },
@@ -86,7 +86,7 @@ window.MANUALE = {
                 { passi: [`Trovare un accordo`, `Finding a chord`], lista: [
                     [`Tocca il pulsante con il nome della nota e scegli quella che vuoi.`, `Tap the button with the note name and choose the one you want.`],
                     [`Tocca <b>Tipo</b> e scegli il tipo: maggiore, minore, settima e così via.`, `Tap <b>Type</b> and choose the type: major, minor, seventh and so on.`],
-                    [`Scorri il manico col dito per vedere le altre posizioni, dalla più comoda alla più scomoda. In alto a destra c'è il conteggio, per esempio 2/7.`, `Swipe the neck to see the other positions, from the easiest to the hardest. The count is at the top right, for example 2/7.`]
+                    [`Scorri il manico col dito per vedere le altre posizioni, dalla più comoda alla più scomoda. Qui lo swipe non cambia scheda. In alto a destra c'è il conteggio, per esempio 2/7.`, `Swipe the neck to see the other positions, from the easiest to the hardest. Here swiping does not change tab. The count is at the top right, for example 2/7.`]
                 ] },
                 { sotto: [`Leggere il disegno`, `Reading the diagram`] },
                 { nome: [`Numeri nei pallini`, `Numbers in the dots`], testo: [`Il dito da usare: 1 indice, 2 medio, 3 anulare, 4 mignolo. Una barra lunga è il barrè.`, `The finger to use: 1 index, 2 middle, 3 ring, 4 little finger. A long bar is a barre.`] },
@@ -122,7 +122,7 @@ window.MANUALE = {
             titolo: [`Setup`, `Setup`],
             righe: [
                 { testo: [`Si apre dalla rotella delle impostazioni; toccandola di nuovo si chiude. Ogni scelta vale subito e resta salvata.`, `Opens from the settings gear; tap it again to close. Every choice applies at once and is saved.`] },
-                { nome: [`Lingua`, `Language`], testo: [`Italiano o inglese.`, `Italian or English.`] },
+                { nome: [`Installa`, `Install`], testo: [`Mette <b>bald tuna</b> tra le app del dispositivo. Compare solo se l'hai aperto nel browser da baldofabioscotti.it. Su iPhone usa Condividi, poi Aggiungi alla schermata Home.`, `Adds <b>bald tuna</b> to the device's apps. It appears only if you opened it in the browser from baldofabioscotti.it. On iPhone use Share, then Add to Home Screen.`] },
                 { nome: [`Tutorial`, `Tutorial`], testo: [`Apre queste pagine.`, `Opens these pages.`] },
                 { nome: [`Strumento`, `Instrument`], testo: [`Chitarra a 6, 7 o 8 corde, basso a 4, 5 o 6 corde, ukulele. Per ogni strumento viene ricordata la sua accordatura.`, `6, 7 or 8-string guitar, 4, 5 or 6-string bass, ukulele. Each instrument remembers its own tuning.`] },
                 { nome: [`La di riferimento`, `Reference A`], testo: [`Di solito 440 Hz. Cambialo, da 430 a 450, solo per suonare con strumenti accordati diversamente. Il pulsante <b>440 Hz</b> riporta al valore normale.`, `Usually 440 Hz. Change it, from 430 to 450, only to play with instruments tuned differently. The <b>440 Hz</b> button restores the normal value.`] },
@@ -133,9 +133,9 @@ window.MANUALE = {
                     [`Tocca <b>Salva</b>: l'accordatura è subito in uso.`, `Tap <b>Save</b>: the tuning is in use right away.`]
                 ] },
                 { nome: [`Modifica ed Elimina`, `Edit and Delete`], testo: [`Compaiono sotto ogni accordatura creata da te. Per eliminare serve un secondo tocco su <b>Conferma</b>, entro tre secondi.`, `They appear under each tuning you created. To delete, tap again on <b>Confirm</b> within three seconds.`] },
-                { nome: [`Manico per mancini`, `Left-handed neck`], testo: [`Rovescia il manico in Accordi e Scale.`, `Flips the neck in Chords and Scales.`] },
                 { nome: [`Suono del metronomo`, `Metronome sound`], testo: [`Toccandone uno lo scegli e lo ascolti.`, `Tap one to choose it and hear it.`] },
-                { nome: [`Installa`, `Install`], testo: [`Mette <b>bald tuna</b> tra le app del dispositivo. Compare solo se l'hai aperto nel browser da baldofabioscotti.it. Su iPhone usa Condividi, poi Aggiungi alla schermata Home.`, `Adds <b>bald tuna</b> to the device's apps. It appears only if you opened it in the browser from baldofabioscotti.it. On iPhone use Share, then Add to Home Screen.`] }
+                { nome: [`Manico per mancini`, `Left-handed neck`], testo: [`Rovescia il manico in Accordi e Scale.`, `Flips the neck in Chords and Scales.`] },
+                { nome: [`Lingua`, `Language`], testo: [`Italiano o inglese.`, `Italian or English.`] }
             ]
         }
     ]

@@ -2,13 +2,13 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#15466c">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0b2a4a">
 <title>bald tuna</title>
 <link rel="icon" type="image/png" href="img/favicon.png">
 <style>
-html { background: #15466c; color: #d5e8f6; font: 16px/1.5 system-ui, Roboto, Arial, sans-serif; }
-body { margin: 0; padding: 40px 20px; text-align: center; }
+html { background: #0b2a4a; color: #a9b8c6; touch-action: pan-x pan-y; font: 16px/1.5 system-ui, Roboto, Arial, sans-serif; }
+body { margin: 0; padding: 40px 20px; text-align: center; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 </style>
 </head>
 <body>
@@ -19,6 +19,7 @@ body { margin: 0; padding: 40px 20px; text-align: center; }
 <p id="msg"></p>
 <script>
 (function () {
+    document.addEventListener('contextmenu', function (e) { e.preventDefault(); });
     var partito = false, sw = navigator.serviceWorker;
     function vai() { if (!partito) { partito = true; location.replace('splashtuna.html'); } }
     if (!sw || !sw.controller) { vai(); return; }

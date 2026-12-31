@@ -1,5 +1,5 @@
 /* baldtuna.js - scheda Tuner di bald tuna: arco, scelta della corda, letture del microfono.
-   Il microfono e' acceso solo con questa pagina aperta e visibile.
+   Il microfono e' acceso solo con questa scheda aperta e visibile.
    automatico: la corda e' quella dell'accordatura piu' vicina alla nota sentita.
    manuale:    toccando una chiave si sente la nota di riferimento e si cerca solo quella corda; "Auto" torna indietro.
    ottave:     la nota di una corda, una o piu' ottave sopra, vale come quella corda (La3: corda del La, "La A3"). */
@@ -54,7 +54,7 @@
         $('tavola').querySelectorAll('[data-corda]').forEach(function (n) { n.classList.toggle('on', +n.dataset.corda === k); });
     }
     function disegna() {
-        acc = TunaInfo();
+        acc = TunaInfo($('info'));
         $('tavola').innerHTML = TunaPaletta.disegna(T.strumento().id);
         $('tavola').querySelectorAll('.chiave').forEach(function (n) {
             var x = T.nota(acc.note[+n.dataset.corda], acc.bem);
@@ -131,7 +131,7 @@
         notaGrande(k, ott); scrivi(sHz, num(f, 1) + ' Hz');
     }
 
-    /* ---------- microfono: acceso con la pagina visibile ---------- */
+    /* ---------- microfono: acceso con la scheda visibile ---------- */
     var timer = null, accendendo = false;
     var ERRORI = {
         NotAllowedError: 'Il microfono è bloccato. Consentilo nei permessi del sito, poi tocca qui.',
@@ -140,7 +140,7 @@
         NotSupportedError: 'Questo browser non permette di usare il microfono.'
     };
     function avviso(t) { $('avviso').hidden = !t; if (t) scrivi($('avviso'), TR(t)); }
-    function serve() { return d.visibilityState === 'visible'; }
+    function serve() { return d.visibilityState === 'visible' && TunaScheda.ora === 'tuner'; }
     function microfono() {
         if (!serve()) { accendendo = false; A.spegni(); A.zitto(); clearInterval(timer); timer = null; avviso(''); azzera(); if (acc) { if (manuale < 0) evidenzia(-1); attesa(); } return; }
         if (A.acceso() || accendendo) return;
@@ -165,7 +165,5 @@
     d.addEventListener('pointerup', A.sveglia); d.addEventListener('click', A.sveglia);
     d.addEventListener('visibilitychange', microfono);
     window.addEventListener('pagehide', function () { accendendo = false; A.spegni(); A.zitto(); clearInterval(timer); timer = null; });
-    window.addEventListener('pageshow', function (e) { if (e.persisted) { T.rileggi(); disegna(); microfono(); } });
-
-    disegna(); microfono();
+    TunaScheda('tuner', function () { disegna(); microfono(); }, microfono);
 })(document);

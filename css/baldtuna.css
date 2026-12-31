@@ -1,4 +1,4 @@
-/* baldtuna.css - stile delle schede di bald tuna: Tuner, Metronomo, Accordi, Scale, Setup, spiegazioni. Colori comuni e pulsanti in css/base.css. */
+/* baldtuna.css - stile delle schede di bald tuna: Tuner, Metronomo, Accordi, Scale, poi Setup e spiegazioni. Colori comuni e pulsanti in css/base.css. */
 /* lo sfondo sta su html: nelle dissolvenze resta fermo e sfuma solo il contenuto */
 html::before {
     content: ''; position: fixed; inset: 0; z-index: -1;
@@ -6,11 +6,24 @@ html::before {
 }
 body {
     --tn-verde: #00f57a;           --tn-rosso: #ff5147;           --tn-giallo: #ffd60a;       /* intonata, calante, crescente */
-    --tn-barra: calc(62px + env(safe-area-inset-bottom, 0px));                               /* altezza della barra in basso */
+    --tn-tacca: #8fb4cd; --tn-luce: #87cefa;
+    --tn-barra: calc(64px + env(safe-area-inset-bottom, 0px));                               /* altezza della barra in basso */
     padding-bottom: calc(var(--tn-barra) + 14px);
     background: none;
 }
 button { font-family: inherit; }
+
+/* ---------- cambio di scheda (js/tunaschede.js): intestazione e contenuto sfumano, la barra in basso resta ferma ---------- */
+#vista { flex: 1; min-height: 0; display: flex; flex-direction: column; touch-action: pan-y; }
+@keyframes entra { from { opacity: 0; } to { opacity: 1; } }
+@keyframes esce { from { opacity: 1; } to { opacity: 0; } }
+body > .topbar, body > #vista { animation: entra .25s cubic-bezier(.22, 1, .36, 1) both; }
+body.cambia > .topbar, body.cambia > #vista { animation: esce .25s ease both; }
+@media (prefers-reduced-motion: reduce) {
+    body > .topbar, body > #vista, body.cambia > .topbar, body.cambia > #vista { animation: none; }
+    #menu::before, #menu button { transition: none !important; }
+}
+.head .logo { cursor: pointer; outline: none; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 /* ---------- scheda Tuner: occupa lo schermo, non scorre ----------
@@ -21,14 +34,14 @@ body[data-scheda="tuner"] { position: fixed; inset: 0; overflow: hidden; display
 /* riga sotto l'intestazione */
 .alto { flex: none; width: 100%; display: grid; grid-template-columns: minmax(max-content, 1fr) minmax(0, auto) minmax(max-content, 1fr); align-items: center; gap: 10px; }
 .info { text-align: center; min-width: 0; line-height: 1.25; } .info b, .info span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .info b { font-size: .95rem; font-weight: 600; } .info span { color: var(--g-text-muted); font-size: .82rem; letter-spacing: .04em; }
-.tondino { width: 46px; height: 46px; display: flex; align-items: center; justify-content: center; border-radius: 13px; border: 1px solid var(--g-border-neutral); background: var(--g-box-bg); color: var(--g-text-muted); text-decoration: none; }
+.tondino { width: 48px; height: 48px; padding: 0; cursor: pointer; display: flex; align-items: center; justify-content: center; border-radius: 13px; border: 1px solid var(--g-border-neutral); background: var(--g-box-bg); color: var(--g-text-muted); text-decoration: none; }
 .tondino svg { width: 25px; height: 25px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; } .tondino b { font-size: 1.35rem; color: var(--g-accent); }
-.levetta { height: 46px; display: inline-flex; align-items: center; gap: 8px; padding: 0 14px 0 11px; border-radius: 13px; border: 1px solid var(--g-border-neutral); background: var(--g-box-bg); color: var(--g-text); font-size: 1rem; font-weight: 600; cursor: pointer; }
+.levetta { height: 48px; display: inline-flex; align-items: center; gap: 8px; padding: 0 14px 0 11px; border-radius: 13px; border: 1px solid var(--g-border-neutral); background: var(--g-box-bg); color: var(--g-text); font-size: 1rem; font-weight: 600; cursor: pointer; }
 .levetta svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; } .levetta[aria-pressed="true"] { background: var(--g-accent); border-color: #d9effe; color: #0f151c; box-shadow: 0 0 16px color-mix(in srgb, var(--g-accent) 55%, transparent); }
 
 /* menu dell'accordatura (Setup) */
 .menu {
-    position: relative; flex: none; display: flex; align-items: center; gap: 8px; max-width: 100%; min-height: 46px; padding: 0 12px;
+    position: relative; flex: none; display: flex; align-items: center; gap: 8px; max-width: 100%; min-height: 48px; padding: 0 12px;
     background: var(--g-box-bg); border: 1px solid var(--g-border-neutral); border-radius: 11px; white-space: nowrap;
 }
 .menu svg { flex: none; width: 22px; height: 22px; fill: none; stroke: var(--g-text-muted); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
@@ -75,19 +88,23 @@ body[data-scheda="tuner"] { position: fixed; inset: 0; overflow: hidden; display
     position: absolute; border-radius: 12px; border: 1px solid var(--g-accent); background: color-mix(in srgb, var(--g-accent) 18%, var(--g-elev-bg));
     color: var(--g-text); font-size: 1rem; font-weight: 600; cursor: pointer;
 }
-.auto { left: 0; bottom: 12px; min-width: 76px; min-height: 46px; }
+.auto { left: 0; bottom: 12px; min-width: 76px; min-height: 48px; }
 .avviso { left: 50%; bottom: 12px; translate: -50% 0; width: min(92%, 360px); padding: 13px 16px; line-height: 1.35; box-shadow: var(--g-shadow); }
 
 /* ---------- barra in basso ---------- */
 .barra {
-    position: fixed; left: 0; right: 0; bottom: 0; z-index: 200; height: var(--tn-barra); padding-bottom: env(safe-area-inset-bottom, 0px);
-    display: grid; grid-template-columns: repeat(4, 1fr); background: #1a232c; border-top: 1px solid var(--g-border-subtle);
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 200; height: var(--tn-barra); padding: 7px 8px calc(7px + env(safe-area-inset-bottom, 0px));
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; background: #1a232c; border-top: 1px solid var(--g-border-subtle);
 }
-.barra a { color: var(--g-text-muted); font-size: .78rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 0; cursor: pointer; }
+.barra a, .barra button { position: relative; min-width: 0; color: var(--g-text-muted); font-size: .78rem; line-height: 1.15; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 0; border: 0; border-radius: 14px; background: none; cursor: pointer; outline: none; transition: color .25s; }
+/* evidenziazione della scheda scelta: --px --py posto, --pw --ph misure, scritte da js/tunaschede.js */
+#menu::before { content: ''; position: absolute; left: 0; top: 0; width: var(--pw, 0); height: var(--ph, 0); border-radius: 14px; transform: translate(var(--px, 0), var(--py, 0)); transition: transform .25s cubic-bezier(.22, 1, .36, 1); }
+#menu.ferma::before, #menu.ferma button { transition: none; }
 .barra svg { width: 25px; height: 25px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.barra a[aria-current] { color: var(--g-accent); }
+.barra a[aria-current], .barra button[aria-current] { color: var(--g-accent); }
 
-/* ---------- scheda Setup ---------- */
+/* ---------- Setup: pagina intera, senza la barra delle schede ---------- */
+body[data-scheda="setup"] { padding-bottom: calc(6px + env(safe-area-inset-bottom, 0px)); }
 .strum { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 .strum .btn { padding: 13px 4px; }
 .strum .btn:last-child { grid-column: 1 / -1; }
@@ -109,7 +126,7 @@ body[data-scheda="tuner"] { position: fixed; inset: 0; overflow: hidden; display
 .ed div { flex: 1; text-align: center; font-weight: 700; font-size: 1.15rem; } .ed div small { color: var(--g-text-muted); font-size: .9rem; font-weight: 600; margin-left: 6px; }
 .editor .status { color: var(--tn-giallo); margin-bottom: 10px; }
 
-/* Tuner e Metronomo non scorrono: la fascia dell'intestazione e' trasparente e lascia vedere l'alone */
+/* le schede non scorrono: la fascia dell'intestazione e' trasparente */
 body[data-scheda="tuner"] .topbar, body[data-scheda="metronomo"] .topbar, body[data-scheda="accordi"] .topbar, body[data-scheda="scale"] .topbar { background: none; }
 
 /* ---------- scheda Metronomo: occupa lo schermo, non scorre ---------- */
@@ -125,8 +142,8 @@ body[data-scheda="metronomo"], body[data-scheda="accordi"], body[data-scheda="sc
 
 /* rotella dei BPM */
 .giro { flex: 1 1 0; min-height: 0; display: flex; align-items: center; justify-content: center; }
-.rotella { display: block; width: 100%; height: 100%; max-width: 420px; touch-action: none; cursor: grab; outline: none; font-family: var(--g-body-font); }
-.rotella:active { cursor: grabbing; }
+.rotella { display: block; width: 100%; height: 100%; max-width: 420px; touch-action: none; pointer-events: none; cursor: grab; outline: none; font-family: var(--g-body-font); }
+.r-tutta { pointer-events: auto; } .rotella:active { cursor: grabbing; }        /* si prende solo dentro il cerchio */
 .rotella text { text-anchor: middle; fill: var(--g-text); }
 .rotella .r-bpm { font-size: 84px; font-weight: 700; font-variant-numeric: tabular-nums; } .rotella .r-u { font-size: 20px; font-weight: 600; fill: var(--g-text-muted); }
 .rotella .r-t { font-size: 17px; letter-spacing: .14em; fill: var(--g-accent); }
@@ -191,7 +208,6 @@ body[data-scheda="metronomo"], body[data-scheda="accordi"], body[data-scheda="sc
 #nome.lungo { font-size: 1.35rem; text-wrap: balance; line-height: 1.15; }
 @media (max-height: 700px) {
     body[data-scheda="scale"] .chord { gap: 6px; } #nome { font-size: 1.35rem; } #nome.lungo { font-size: 1.1rem; }
-    .titolo .tondino { width: 40px; height: 40px; } .levetta { height: 40px; }
     #gradi { gap: 4px; } #gradi .pal { flex: 1 1 0; padding: 3px 0; border-radius: 9px; } #gradi.molte .pal { flex: 0 0 calc(16.6% - 4px); } #gradi .pal b { font-size: .86rem; } #gradi .pal small { font-size: .68rem; }
     .scala-tasti .btn { min-height: 58px; }
 }
@@ -207,7 +223,7 @@ body[data-scheda="metronomo"] .quadri { padding-top: 22px; }
 @media (orientation: landscape) {
     body, body[data-scheda="tuner"], body[data-scheda="metronomo"], body[data-scheda="accordi"], body[data-scheda="scale"] { --tn-lato: calc(76px + env(safe-area-inset-left, 0px)); --tn-col: clamp(176px, 27vw, 380px); padding-left: calc(var(--tn-lato) + 14px); padding-right: calc(14px + env(safe-area-inset-right, 0px)); padding-bottom: 0; }
     body[data-scheda="setup"], body[data-scheda="guida"] { padding-bottom: 14px; }
-    .barra { right: auto; top: 0; width: var(--tn-lato); height: auto; padding: 0 0 0 env(safe-area-inset-left, 0px); grid-template-columns: none; grid-template-rows: repeat(4, minmax(0, 120px)); align-content: center; border-top: 0; border-right: 1px solid var(--g-border-subtle); }
+    .barra { right: auto; top: 0; width: var(--tn-lato); height: auto; padding: 0 4px 0 calc(4px + env(safe-area-inset-left, 0px)); grid-template-columns: none; grid-template-rows: repeat(4, minmax(0, 120px)); align-content: center; border-top: 0; border-right: 1px solid var(--g-border-subtle); }
     /* Tuner: arco a sinistra, paletta in piedi a destra */
     .acc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, min(46vw, calc(100vh - 62px))); grid-template-rows: auto minmax(0, 1fr); column-gap: 14px; }
     .acc .alto { grid-area: 1 / 1; } .arco { grid-area: 2 / 1; width: 100%; height: 100%; max-width: 620px; max-height: 420px; justify-self: center; align-self: center; margin: 0; } .tavola { grid-area: 1 / 2 / 3 / 3; aspect-ratio: auto; height: 100%; margin: 0; }
@@ -238,5 +254,5 @@ body[data-scheda="metronomo"] .quadri { padding-top: 22px; }
     .topbar .head { height: 100%; margin: 0; padding: 12px 0; box-sizing: border-box; flex-direction: column; justify-content: space-between; border: 0; border-radius: 0; background: none; box-shadow: none; }
     .head > * { pointer-events: auto; } .topbar .head .tondino { margin: 0; }
     .topbar .head .logo { flex-direction: column; align-items: center; gap: 3px; font-size: 1.28rem; line-height: 1.15; } .topbar .head .logo-2 { padding: 0 7px 3px; border-width: 2px; border-radius: 8px; }
-    .barra { padding-top: 84px; padding-bottom: 62px; }
+    .barra { padding-top: 84px; padding-bottom: 62px; } .barra a, .barra button { font-size: .7rem; }
 }

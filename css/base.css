@@ -26,7 +26,8 @@
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html { background: var(--g-page-bg); }
-html, body { touch-action: manipulation; }                         /* niente zoom con due tocchi */
+html { touch-action: pan-x pan-y; }                                /* niente zoom, ne' con due dita ne' con due tocchi */
+html, body { overscroll-behavior-y: none; }                        /* niente "trascina per aggiornare" */
 body {
     margin: 0; padding: 14px;
     background: var(--g-page-bg); color: var(--g-text); font-family: var(--g-body-font);
@@ -70,7 +71,7 @@ body.fade-out { animation: fade-out var(--fade-out) ease both; }
 .section-title { margin-bottom: 16px; padding: 4px 0 12px; font-size: 1.35rem; font-weight: 600; color: var(--g-text); border-bottom: 1px solid var(--g-border-subtle); }
 
 .btn {
-    padding: 12px 16px; font-family: var(--g-body-font); font-size: .95rem; font-weight: 600; color: var(--g-text); cursor: pointer;
+    min-height: 48px; padding: 12px 16px; font-family: var(--g-body-font); font-size: .95rem; font-weight: 600; color: var(--g-text); cursor: pointer;
     background: var(--g-elev-bg); border: 1px solid var(--g-border-neutral); border-radius: 12px; box-shadow: var(--g-shadow);
 }
 .btn:disabled { cursor: default; color: var(--g-text-dim); box-shadow: none; }
@@ -98,6 +99,6 @@ body.fade-out { animation: fade-out var(--fade-out) ease both; }
 /* messaggio "Premi ancora Indietro per uscire" */
 .chiudi-ancora {
     position: fixed; left: 50%; bottom: calc(90px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 300;
-    padding: 12px 18px; font: 600 1rem var(--g-body-font); white-space: nowrap; color: var(--g-text);
-    background: var(--g-elev-bg); border: 1px solid var(--g-accent); border-radius: 14px; box-shadow: 0 8px 24px rgba(0, 0, 0, .5);
+    padding: 12px 18px; font: 600 1rem var(--g-body-font); white-space: nowrap; color: #00101f;
+    background: #4db2ff; border-radius: 14px; box-shadow: 0 8px 24px rgba(0, 0, 0, .5);
 }

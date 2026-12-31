@@ -20,14 +20,4 @@
     out.querySelectorAll('.indice .btn').forEach(function (b) { b.addEventListener('click', function () {
         d.getElementById('s' + b.dataset.n).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     }); });
-    /* collegamenti: si torna alla pagina da cui si e' arrivati, oppure la nuova pagina prende il posto di questa nella cronologia.
-       Cosi' l'avviso "Vuoi chiudere ...?" (js/base.js) compare solo all'ultimo indietro */
-    d.addEventListener('click', function (e) {
-        var a = e.target.closest('a[href]'); if (!a) return;
-        e.preventDefault();
-        var ms = App.durata();
-        d.body.classList.add('fade-out');
-        setTimeout(function () { if (d.referrer.split(/[?#]/)[0] === a.href.split(/[?#]/)[0]) history.back(); else location.replace(a.href); }, ms);
-    }, true);
-    window.addEventListener('pageshow', function (e) { if (e.persisted) d.body.classList.remove('fade-out'); });
 })(document);

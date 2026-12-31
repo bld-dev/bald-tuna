@@ -59,7 +59,7 @@
         });
         $('lUsa').textContent = TR('Usa') + ' ' + lib.n + '/' + lib.d;
     }
-    $('tempo').addEventListener('click', function () { var t = S.tempo.split('/'); lib = { n: +t[0], d: +t[1] }; mostraBox(); box.showModal(); });
+    $('tempo').addEventListener('click', function () { var t = S.tempo.split('/'); lib = { n: +t[0], d: +t[1] }; mostraBox(); App.apri(box); });
     $('lMeno').addEventListener('click', function () { lib.n--; mostraLibero(); });
     $('lPiu').addEventListener('click', function () { lib.n++; mostraLibero(); });
     $('lUsa').addEventListener('click', function () { cambiaTempo(lib.n + '/' + lib.d); box.close(); });
@@ -67,10 +67,11 @@
 
     /* ---------- rotella ---------- */
     (function () {
-        var o = '<circle class="r-bordo" cx="160" cy="160" r="148" fill="none" stroke="none" stroke-width="2"/><g id="rGira">';
-        for (var i = 0; i < 60; i++) { var l = i % 5 === 0; o += '<path d="M160 ' + (l ? 20 : 23) + ' V' + (l ? 40 : 34) + '" stroke="' + (l ? '#c9e9ff' : '#8fb4cd') + '" stroke-width="' + (l ? 4 : 2) + '" stroke-linecap="round" transform="rotate(' + i * 6 + ' 160 160)"/>'; }
-        o += '<circle cx="160" cy="64" r="15" fill="#c9e9ff"/><circle cx="160" cy="64" r="15" fill="none" stroke="#e3f4ff" stroke-width="2"/></g>' +
-            '<g id="rCentro"><circle class="r-tap" cx="160" cy="160" r="78"/><text class="r-u" x="160" y="122">BPM</text><text class="r-bpm" x="160" y="184" id="rBpm"></text><text class="r-u r-t" x="160" y="213">TAP</text></g>';
+        /* data-swipe-proprio: sulla rotella lo swipe non cambia scheda; negli angoli intorno al cerchio si' */
+        var o = '<g class="r-tutta" data-swipe-proprio><circle cx="160" cy="160" r="152" fill="transparent"/><circle class="r-bordo" cx="160" cy="160" r="148" fill="none" stroke="none" stroke-width="2"/><g id="rGira">';
+        for (var i = 0; i < 60; i++) { var l = i % 5 === 0; o += '<path d="M160 ' + (l ? 20 : 23) + ' V' + (l ? 40 : 34) + '" style="stroke:var(' + (l ? '--sky-pieno' : '--tn-tacca') + ')" stroke-width="' + (l ? 4 : 2) + '" stroke-linecap="round" transform="rotate(' + i * 6 + ' 160 160)"/>'; }
+        o += '<circle cx="160" cy="64" r="15" style="fill:var(--sky-pieno)"/><circle cx="160" cy="64" r="15" fill="none" stroke="#e3f4ff" stroke-width="2"/></g>' +
+            '<g id="rCentro"><circle class="r-tap" cx="160" cy="160" r="78"/><text class="r-u" x="160" y="122">BPM</text><text class="r-bpm" x="160" y="184" id="rBpm"></text><text class="r-u r-t" x="160" y="213">TAP</text></g></g>';
         $('rotella').innerHTML = o;
     })();
     var rot = $('rotella'), angolo = 0, resto = 0, prima = null;
@@ -90,6 +91,7 @@
     }
     rot.setAttribute('aria-valuemin', M.MIN); rot.setAttribute('aria-valuemax', M.MAX);
     rot.addEventListener('pointerdown', function (e) {
+        if (App.sfuma()) return;                /* le schede stanno cambiando: vale lo swipe */
         if (e.target.closest('#rCentro')) { e.preventDefault(); tap(e.timeStamp || performance.now()); return; }
         prima = direzione(e); resto = 0; rot.setPointerCapture(e.pointerId); e.preventDefault();
     });
@@ -170,8 +172,6 @@
     $('avvia').addEventListener('click', function () { if (attivo) ferma(); else avvia(); });
     d.addEventListener('visibilitychange', function () { if (d.hidden) ferma(); });
     window.addEventListener('pagehide', ferma);
-    d.addEventListener('click', function (e) { if (e.target.closest('a[href]')) ferma(); }, true);       /* gia' all'inizio della dissolvenza */
 
-    mostraTempo(); mostraBpm();
-    window.addEventListener('pageshow', function (e) { if (e.persisted) { S = M.leggi(); colpi = []; mostraTempo(); mostraBpm(); } });      /* il suono puo' essere cambiato in Setup */
+    TunaScheda('metronomo', function () { S = M.leggi(); colpi = []; mostraTempo(); mostraBpm(); }, ferma);      /* il suono puo' essere cambiato in Setup */
 })(document);

@@ -1,6 +1,6 @@
 /* tunaaudio.js - audio di bald tuna: microfono, riconoscimento dell'altezza, nota di riferimento.
    Il suono del microfono viene solo analizzato al momento: niente viene registrato.
-   Le note di riferimento sono registrazioni vere (cartella snd/, licenza CC0, fonti in settuna.html).
+   Le note di riferimento sono registrazioni vere (cartella snd/, licenza CC0, fonti nel Setup).
 
    COME SI TROVA LA NOTA (cerca): quanto il suono assomiglia a se stesso spostato nel tempo (autocorrelazione
    normalizzata). Lo spostamento migliore e' il periodo della corda. Funziona anche quando il telefono non sente

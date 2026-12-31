@@ -1,0 +1,42 @@
+/* night.css - tema Night: nero e blu, sempre scuro. E' il tema di bald tuna.
+   Si carica dopo css/sky.css e ne cambia solo i colori: le forme (titolo, riquadri, pulsanti) restano quelle di sky.css.
+
+   Il tema Sky e' ancora tutto in css/sky.css, ma non si usa. Senza questo foglio le pagine tornano ai colori di Sky; restano da cambiare
+   a parte theme-color delle pagine, manifest.webmanifest, index.html (#15466c) e lo splash (css/splashtuna.css). */
+
+/* ---------------- IMPOSTAZIONI ---------------- */
+:root {
+    --sky-alto: #0b2a4a;                /* sfondo in alto: uguale a theme-color delle pagine (barra di stato del dispositivo) */
+    --sky-basso: #06121f;               /* sfondo a due terzi */
+    --sky-fondo: #000000;               /* sfondo in fondo */
+    --sky-nome: #4db2ff;                /* seconda parte del titolo */
+    --sky-pieno: #4db2ff;               /* pulsanti scelti o principali */
+    --sky-su: #00101f;                  /* scritte sui pulsanti azzurri */
+    --sky-barra: #0b0d10;               /* barra delle schede e pannelli */
+    --sky-finestra: #10151b;            /* finestre, menu e fumetti */
+    --sky-scuro: #0c1015;
+    --g-box-bg: rgba(77, 178, 255, .09); --g-border-subtle: rgba(77, 178, 255, .2);
+    --g-elev-bg: #1a2028; --g-inactive-bg: #0c1015;
+    --g-text: #ffffff; --g-text-muted: #a9b8c6; --g-text-dim: rgba(255, 255, 255, .42);
+    --tn-tacca: #5d7a92;                /* tacche piccole della rotella */
+    --tn-luce: #4db2ff;                 /* chiave scelta sulla paletta */
+}
+
+/* ================ PARTE TECNICA ================ */
+.topbar { background: linear-gradient(180deg, var(--sky-alto) 70%, transparent); }
+
+/* barra delle schede: evidenziazione azzurra unica che scorre (posto e misure da js/tunaschede.js) */
+.barra a, .barra button { color: var(--g-text-muted); }
+.barra a[aria-current], .barra button[aria-current] { color: var(--sky-su); }
+.barra a[aria-current], #menu::before { background: var(--sky-pieno); }
+
+/* Tuner */
+.anello, .corda.on { stroke: var(--sky-pieno); }
+/* Metronomo */
+.q.acc { background: rgba(77, 178, 255, .34); }
+.q.on, .q.acc.on { box-shadow: 0 0 22px 4px rgba(77, 178, 255, .55); }
+.r-bordo { fill: var(--g-box-bg); }
+.r-tap { fill: var(--g-elev-bg); } #rCentro.on .r-tap { fill: #1f7fd0; }
+/* Accordi e Scale: nota di passaggio */
+.g-p { --c: #1a2028; --i: #a9b8c6; --b: #5d7a92; }
+.m-punto.g-p.on circle { fill: #1f7fd0; }

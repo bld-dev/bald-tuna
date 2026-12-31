@@ -1,4 +1,4 @@
-/* tunametro.js - metronomo di bald tuna: impostazioni salvate e suoni, usati da metrotuna.html e settuna.html.
+/* tunametro.js - metronomo di bald tuna: impostazioni salvate e suoni, usati dalle schede Metronomo e Scale e dal Setup.
    Salvataggio: chiave "baldtuna.metro" = { bpm, tempo: "4/4", suono: id, accenti: { "4/4": [0, ...] } }   battiti da 0 */
 (function (w) {
     'use strict';

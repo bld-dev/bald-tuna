@@ -7,6 +7,7 @@
    App.t(testo)        traduzione delle scritte di questo file; le app in piu' lingue la sostituiscono con la loro
    App.vai(pagina)     cambia pagina con la dissolvenza
    App.durata()        durata della dissolvenza in uscita, in millisecondi
+   App.indietro()      la definisce la pagina: chiude l'ultima cosa aperta e restituisce true, oppure false se non c'e' niente
    App.installata()    true se la pagina e' aperta dentro l'app installata
    App.installa()      propone l'installazione; restituisce il messaggio da mostrare */
 (function (w, d) {
@@ -19,6 +20,9 @@
     d.addEventListener('DOMContentLoaded', function () {
         d.querySelectorAll('[data-versione]').forEach(function (e) { e.textContent = 'v' + CONFIG.versione; });
     });
+
+    /* la pressione lunga non apre il menu del browser, tranne nei campi da compilare */
+    d.addEventListener('contextmenu', function (e) { if (!e.target.closest('input, textarea')) e.preventDefault(); });
 
     /* ---------------- 1. dissolvenza e animazione al tocco ---------------- */
     A.durata = function () {
@@ -87,6 +91,7 @@
 
     function chiedi() {
         if (inUscita) return;
+        if (A.indietro && A.indietro()) { arma(); return; }       /* la pagina aveva ancora qualcosa da chiudere (per esempio il Setup) */
         if (!avviso) {
             avviso = d.createElement('dialog'); avviso.className = 'chiudi-app';
             avviso.innerHTML = '<p></p><div><button type="button" value="no"></button><button type="button" value="si"></button></div>';
